@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alessandro Giuliani Violin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #F8F6F2;
+      --surface:   #FFFFFF;
+      --primary:   #1C1917;
+      --secondary: #78716C;
+      --muted:     #A8A29E;
+      --border:    #E7E5E4;
+      --accent:    #C49A3C;
+      --shadow:    rgba(28, 25, 23, 0.07);
+
+      --fresh:    #4A7C47;
+      --watch:    #A8720A;
+      --aging:    #B85A22;
+      --overdue:  #A83030;
+      --unset:    #A8A29E;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 72px 24px 96px;
+    }
+
+    /* ─── Header ─── */
+    .header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+      font-weight: 300;
+      letter-spacing: 0.07em;
+      line-height: 1.1;
+    }
+
+    .brand em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .tagline {
+      margin-top: 11px;
+      font-size: 0.64rem;
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .rule {
+      margin: 18px auto 0;
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+    }
+
+    /* ─── Grid ─── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(148px, 190px));
+      gap: 16px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 360px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Card ─── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 32px var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    /* Left accent bar — thickness suggests string gauge */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      border-radius: 14px 0 0 14px;
+      background: var(--bar-color);
+      transition: background 0.5s ease;
+    }
+
+    .card[data-string="G"]::before { width: 4px; }
+    .card[data-string="D"]::before { width: 3px; }
+    .card[data-string="A"]::before { width: 2px; }
+    .card[data-string="E"]::before { width: 1.5px; }
+
+    /* ─── String name ─── */
+    .string-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    /* ─── Counter ─── */
+    .counter {
+      font-size: clamp(2.6rem, 7vw, 3.4rem);
+      font-weight: 200;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--bar-color);
+      transition: color 0.5s ease;
+    }
+
+    .counter-unit {
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-top: 6px;
+      margin-bottom: 16px;
+      min-height: 1em;
+    }
+
+    .date-label {
+      font-size: 0.68rem;
+      font-weight: 300;
+      color: var(--secondary);
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      min-height: 1.4em;
+    }
+
+    /* ─── Button ─── */
+    .btn {
+      width: 100%;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.63rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(196, 154, 60, 0.04);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.recorded {
+      border-color: var(--fresh);
+      color: var(--fresh);
+      background: rgba(74, 124, 71, 0.05);
+      pointer-events: none;
+      letter-spacing: 0.14em;
+    }
+
+    /* ─── Status legend ─── */
+    .legend {
+      margin-top: 52px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .legend-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      margin-top: 56px;
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="brand">Alessandro <em>Giuliani</em></h1>
+    <p class="tagline">Violin String Tracker</p>
+    <div class="rule"></div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--fresh)"></div>
+      0–7 days
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--watch)"></div>
+      8–14 days
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--aging)"></div>
+      15–21 days
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--overdue)"></div>
+      22+ days
+    </div>
+  </div>
+
+  <footer>Alessandro Giuliani Violin</footer>
+
+  <script>
+    const STRINGS  = ['G', 'D', 'A', 'E'];
+    const STORE_KEY = 'agv_string_dates';
+
+    function load() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+      catch { return {}; }
+    }
+
+    function save(data) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }
+
+    // Calendar-day difference so "today" is always 0 regardless of time of day
+    function calendarDaysAgo(iso) {
+      if (!iso) return null;
+      const now   = new Date();
+      const then  = new Date(iso);
+      const today = Date.UTC(now.getFullYear(),  now.getMonth(),  now.getDate());
+      const past  = Date.UTC(then.getFullYear(), then.getMonth(), then.getDate());
+      return Math.floor((today - past) / 86_400_000);
+    }
+
+    function statusColor(days) {
+      if (days === null) return 'var(--unset)';
+      if (days <=  7)   return 'var(--fresh)';
+      if (days <= 14)   return 'var(--watch)';
+      if (days <= 21)   return 'var(--aging)';
+      return 'var(--overdue)';
+    }
+
+    function counterText(days) {
+      if (days === null) return '—';
+      return days;
+    }
+
+    function unitText(days) {
+      if (days === null) return '';
+      if (days === 0)    return 'changed today';
+      if (days === 1)    return 'day since change';
+      return 'days since change';
+    }
+
+    function dateText(iso) {
+      if (!iso) return 'No record yet';
+      return new Date(iso).toLocaleDateString('en-US', {
+        month: 'long', day: 'numeric', year: 'numeric'
+      });
+    }
+
+    function render() {
+      const data = load();
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+
+      STRINGS.forEach(s => {
+        const iso   = data[s] || null;
+        const days  = calendarDaysAgo(iso);
+        const color = statusColor(days);
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.string = s;
+        card.style.setProperty('--bar-color', color);
+
+        card.innerHTML = `
+          <div class="string-name">${s}</div>
+          <div class="counter">${counterText(days)}</div>
+          <div class="counter-unit">${unitText(days)}</div>
+          <div class="date-label">${dateText(iso)}</div>
+          <button class="btn" data-string="${s}">Changed today</button>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s    = btn.dataset.string;
+          const data = load();
+          data[s]    = new Date().toISOString();
+          save(data);
+
+          btn.textContent = '✓  Recorded';
+          btn.classList.add('recorded');
+
+          setTimeout(render, 900);
+        });
+      });
+    }
+
+    render();
+    // Refresh every minute — keeps counters accurate past midnight
+    setInterval(render, 60_000);
+  </script>
+</body>
+</html>
